@@ -1,0 +1,1379 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VASTRA AI â€” Personal Fashion Designer &amp; Studio Lookbook</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FAF9F6;
+      color: #141413;
+      background-image:
+        linear-gradient(to right, rgba(20, 20, 19, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 20, 19, 0.045) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .font-serif-editorial {
+      font-family: 'Playfair Display', serif;
+    }
+    .atelier-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 20, 19, 0.09);
+      border-radius: 16px;
+      box-shadow: 0 2px 14px rgba(20, 20, 19, 0.03);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .atelier-card:hover {
+      border-color: rgba(20, 20, 19, 0.22);
+      box-shadow: 0 8px 26px rgba(20, 20, 19, 0.06);
+    }
+    .spectrum-card.active {
+      border-color: #141413;
+      box-shadow: 0 10px 28px rgba(20, 20, 19, 0.09);
+      background: #FDFCFA;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.98); opacity: 0.7; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-update {
+      animation: pulseRing 0.28s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-stone-900 selection:text-white">
+
+  <!-- Top Architectural Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-stone-900/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-stone-900 text-white flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3L4 8v8l8 5 8-5V8l-8-5z" />
+            <path d="M12 3v18M4 8l8 5 8-5" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="brand-title-display" class="font-bold tracking-tight text-sm sm:text-base text-stone-900">VASTRA AI</span>
+            <span class="font-mono-code text-[10px] px-2 py-0.5 rounded-full bg-stone-900 text-white uppercase tracking-wider">2026 STUDIO</span>
+          </div>
+          <p id="brand-subtitle-display" class="text-[11px] text-stone-500 hidden sm:block">Personal Fashion Designer &amp; Retail Styling Kiosk</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-open-wardrobe" class="px-3 py-2 rounded-xl border border-stone-900/15 bg-white hover:bg-stone-100 text-xs font-medium text-stone-800 flex items-center gap-1.5 transition">
+          <span>My Wardrobe</span>
+          <span id="wardrobe-count-badge" class="font-mono-code text-[10px] px-1.5 py-0.5 rounded-md bg-stone-100 text-stone-700">4</span>
+        </button>
+        <button id="btn-open-outlet" class="px-3 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium flex items-center gap-1.5 transition shadow-sm">
+          <span>Outlet Branding</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
+    <div class="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-stone-800">
+      <strong>Prototype:</strong> The mannequin is an illustration, not a realistic try-on or an image of an actual branded product. <a class="underline font-semibold" href="classic.html">Open the original VASTRA prototype</a>.
+    </div>
+
+    <!-- Hero Section -->
+    <section class="text-center max-w-3xl mx-auto space-y-5">
+      <div class="inline-flex items-center gap-2 font-mono-code text-[11px] uppercase tracking-[0.2em] text-stone-500">
+        <span class="w-6 h-px bg-stone-400"></span>
+        <span>PERSONAL FASHION ARCHITECT Â· 24/7 STYLIST</span>
+        <span class="w-6 h-px bg-stone-400"></span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-stone-900 leading-[1.12]">
+        From everyday basics to <span class="underline decoration-amber-300 decoration-4 underline-offset-4">tailored couture.</span>
+      </h1>
+
+      <p class="text-sm sm:text-base text-stone-600 max-w-2xl mx-auto leading-relaxed">
+        Upload any garment photo or configure your occasion, fit, climate, and budget. Every adjustment dynamically re-engineers the studio mannequin, colour harmony, and 10-point designer consultation in real time.
+      </p>
+
+      <!-- 4-Box Metric Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 max-w-2xl mx-auto">
+        <div class="atelier-card p-3.5 text-center">
+          <div id="metric-score" class="text-xl sm:text-2xl font-extrabold text-stone-900">94/100</div>
+          <div class="font-mono-code text-[10px] tracking-widest text-stone-400 uppercase mt-0.5">MATCH SCORE</div>
+        </div>
+        <div class="atelier-card p-3.5 text-center">
+          <div class="text-xl sm:text-2xl font-extrabold text-stone-900">10 PTS</div>
+          <div class="font-mono-code text-[10px] tracking-widest text-stone-400 uppercase mt-0.5">FULL BREAKDOWN</div>
+        </div>
+        <div class="atelier-card p-3.5 text-center">
+          <div class="text-xl sm:text-2xl font-extrabold text-stone-900">3 ALTS</div>
+          <div class="font-mono-code text-[10px] tracking-widest text-stone-400 uppercase mt-0.5">COMBINATIONS</div>
+        </div>
+        <div class="atelier-card p-3.5 text-center">
+          <div id="metric-mode" class="text-xl sm:text-2xl font-extrabold text-stone-900">LIVE</div>
+          <div class="font-mono-code text-[10px] tracking-widest text-stone-400 uppercase mt-0.5">SYNC ENGINE</div>
+        </div>
+      </div>
+
+      <!-- Primary Actions -->
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+        <button id="btn-hero-upload" class="px-5 py-3 rounded-xl bg-white hover:bg-stone-50 border border-stone-900/20 text-stone-900 text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Upload Garment Photo</span>
+        </button>
+        <button id="btn-hero-generate" class="px-6 py-3 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs sm:text-sm font-semibold shadow-md transition flex items-center gap-2">
+          <span>Generate Complete Outfit</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- The Spectrum: 6 Core Styling Disciplines -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2 font-mono-code text-[11px] uppercase tracking-[0.2em] text-stone-500">
+          <span class="w-6 h-px bg-stone-400"></span>
+          <span>THE SPECTRUM â€” TAP ANY STYLE MODULE</span>
+        </div>
+        <span class="font-mono-code text-[11px] text-stone-400 hidden sm:inline">01 â€” 06 DISCIPLINES</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="spectrum-grid">
+        <!-- Card S-01 -->
+        <button type="button" data-style="Classic" class="spectrum-card active atelier-card p-5 text-left flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between text-stone-400">
+            <span class="font-mono-code text-[11px]">SÂ·01</span>
+            <svg class="w-5 h-5 text-stone-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18C9 18 10 6 20 6"/></svg>
+          </div>
+          <div class="py-1">
+            <h3 class="text-base font-bold text-stone-900 text-center">Tailored Fundamentals</h3>
+            <p class="text-xs text-stone-500 mt-2 leading-relaxed">Clean lines, balanced shoulder-to-hem proportions, oxford shirts, chinos, and timeless capsule layering.</p>
+          </div>
+          <div class="pt-2 border-t border-stone-100 font-mono-code text-[10px] text-stone-400">
+            oxford Â· chinos Â· loafers Â· capsule
+          </div>
+        </button>
+
+        <!-- Card S-02 -->
+        <button type="button" data-style="Casual" class="spectrum-card atelier-card p-5 text-left flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between text-stone-400">
+            <span class="font-mono-code text-[11px]">SÂ·02</span>
+            <svg class="w-5 h-5 text-stone-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7c3 10 11 10 14 0"/></svg>
+          </div>
+          <div class="py-1">
+            <h3 class="text-base font-bold text-stone-900 text-center">Smart Casual &amp; Contrast</h3>
+            <p class="text-xs text-stone-500 mt-2 leading-relaxed">Effortless daily combinations pairing textured overshirts, relaxed denim, and crisp minimalist sneakers.</p>
+          </div>
+          <div class="pt-2 border-t border-stone-100 font-mono-code text-[10px] text-stone-400">
+            overshirt Â· selvedge Â· sneakers Â· tonal
+          </div>
+        </button>
+
+        <!-- Card S-03 -->
+        <button type="button" data-style="Ethnic" class="spectrum-card atelier-card p-5 text-left flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between text-stone-400">
+            <span class="font-mono-code text-[11px]">SÂ·03</span>
+            <svg class="w-5 h-5 text-stone-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="12 3 20 8 12 13 4 8 12 3"/><polyline points="4 13 12 18 20 13"/></svg>
+          </div>
+          <div class="py-1">
+            <h3 class="text-base font-bold text-stone-900 text-center">Traditional Indian &amp; Ethnic</h3>
+            <p class="text-xs text-stone-500 mt-2 leading-relaxed">Handwoven silk kurtas, structured Nehru jackets, bandhgalas, sarees, and handcrafted leather mojaris.</p>
+          </div>
+          <div class="pt-2 border-t border-stone-100 font-mono-code text-[10px] text-stone-400">
+            kurta Â· bandhgala Â· silk Â· mojari
+          </div>
+        </button>
+
+        <!-- Card S-04 -->
+        <button type="button" data-style="Streetwear" class="spectrum-card atelier-card p-5 text-left flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between text-stone-400">
+            <span class="font-mono-code text-[11px]">SÂ·04</span>
+            <svg class="w-5 h-5 text-stone-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="8" width="6" height="8" rx="2"/><rect x="9" y="7" width="6" height="10" rx="2"/><rect x="15" y="8" width="6" height="8" rx="2"/></svg>
+          </div>
+          <div class="py-1">
+            <h3 class="text-base font-bold text-stone-900 text-center">Modern Streetwear</h3>
+            <p class="text-xs text-stone-500 mt-2 leading-relaxed">Boxy heavyweight tees, utility cargo trousers, layered bomber jackets, and bold architectural silhouettes.</p>
+          </div>
+          <div class="pt-2 border-t border-stone-100 font-mono-code text-[10px] text-stone-400">
+            boxy-fit Â· cargo Â· bomber Â· chunky-sole
+          </div>
+        </button>
+
+        <!-- Card S-05 -->
+        <button type="button" data-style="Formal" class="spectrum-card atelier-card p-5 text-left flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between text-stone-400">
+            <span class="font-mono-code text-[11px]">SÂ·05</span>
+            <svg class="w-5 h-5 text-stone-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M12 8v4m0 0l-5 4m5-4l5 4"/></svg>
+          </div>
+          <div class="py-1">
+            <h3 class="text-base font-bold text-stone-900 text-center">Executive Formal</h3>
+            <p class="text-xs text-stone-500 mt-2 leading-relaxed">Sharp notch-lapel blazers, pleated wool trousers, crisp poplin shirts, and Goodyear-welted oxfords.</p>
+          </div>
+          <div class="pt-2 border-t border-stone-100 font-mono-code text-[10px] text-stone-400">
+            blazer Â· pleated-trouser Â· oxford Â· dress-watch
+          </div>
+        </button>
+
+        <!-- Card S-06 -->
+        <button type="button" data-style="Luxury" class="spectrum-card atelier-card p-5 text-left flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between text-stone-400">
+            <span class="font-mono-code text-[11px]">SÂ·06</span>
+            <svg class="w-5 h-5 text-stone-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 4v5c0 4.5-3 8.5-7 9-4-.5-7-4.5-7-9V7l7-4z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <div class="py-1">
+            <h3 class="text-base font-bold text-stone-900 text-center">Quiet Luxury &amp; Couture</h3>
+            <p class="text-xs text-stone-500 mt-2 leading-relaxed">Monochrome cashmere knitwear, draped linen tailoring, suede loafers, and understated heirloom hardware.</p>
+          </div>
+          <div class="pt-2 border-t border-stone-100 font-mono-code text-[10px] text-stone-400">
+            cashmere Â· monochrome Â· suede Â· bespoke
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Interactive Designer Studio Workspace -->
+    <section id="designer-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column: Garment Input & Live Parameters (5 Cols) -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="atelier-card p-5 sm:p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+            <div>
+              <span class="font-mono-code text-[10px] uppercase tracking-widest text-stone-400">STEP 01 Â· GARMENT &amp; BRIEF</span>
+              <h2 class="text-base font-bold text-stone-900">Configure Your Outfit</h2>
+            </div>
+            <button id="btn-reset-studio" class="font-mono-code text-[11px] text-stone-500 hover:text-stone-900 underline">Reset</button>
+          </div>
+
+          <!-- Photo Upload Dropzone -->
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-2">Upload or Paste Garment Photo (Optional)</label>
+            <div id="image-dropzone" class="relative border-2 border-dashed border-stone-300 hover:border-stone-900 rounded-2xl p-4 text-center cursor-pointer transition bg-stone-50/70">
+              <input type="file" id="garment-file-input" accept="image/*" class="hidden" />
+              <div id="dropzone-placeholder" class="space-y-1.5 py-2">
+                <div class="w-9 h-9 rounded-full bg-white border border-stone-200 mx-auto flex items-center justify-center text-stone-700 shadow-xs">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                </div>
+                <p class="text-xs font-medium text-stone-800">Drop shirt, pant, saree, or dress photo here</p>
+                <p class="font-mono-code text-[10px] text-stone-400">Auto-extracts fabric shade &amp; garment silhouette Â· Paste Ctrl+V</p>
+              </div>
+              <div id="dropzone-preview" class="hidden flex items-center gap-3 text-left">
+                <img id="uploaded-thumb" src="" alt="Uploaded garment" class="w-16 h-16 rounded-xl object-cover border border-stone-200 bg-white shrink-0" />
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5">
+                    <span id="detected-category-pill" class="font-mono-code text-[10px] px-2 py-0.5 rounded-full bg-stone-900 text-white">DETECTED</span>
+                    <span id="detected-swatch-dot" class="w-3 h-3 rounded-full border border-stone-300"></span>
+                  </div>
+                  <p id="detected-garment-title" class="text-xs font-bold text-stone-900 truncate mt-1">Wine Red Oxford Shirt</p>
+                  <button type="button" id="btn-clear-photo" class="text-[11px] text-rose-600 hover:underline mt-0.5">Remove photo</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Garment Description Input -->
+          <div>
+            <label for="garment-input" class="block text-xs font-semibold text-stone-700 mb-1.5">Describe Piece or Desired Look</label>
+            <input id="garment-input" type="text" placeholder="e.g., Navy blazer, Wine red shirt, Stone beige chinos, Silk kurta..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:border-stone-900 focus:outline-none text-sm bg-white" />
+            <!-- Quick Preset Chips -->
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              <button type="button" class="preset-chip font-mono-code text-[10px] px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-900 hover:text-white text-stone-700 transition" data-text="Wine Red Oxford Shirt" data-hex="#6E1E2A" data-cat="shirt">Wine Red Shirt</button>
+              <button type="button" class="preset-chip font-mono-code text-[10px] px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-900 hover:text-white text-stone-700 transition" data-text="Stone Beige Pleated Trousers" data-hex="#D6C8B4" data-cat="pants">Beige Trousers</button>
+              <button type="button" class="preset-chip font-mono-code text-[10px] px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-900 hover:text-white text-stone-700 transition" data-text="Navy Tailored Blazer" data-hex="#1C2942" data-cat="formal">Navy Blazer</button>
+              <button type="button" class="preset-chip font-mono-code text-[10px] px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-900 hover:text-white text-stone-700 transition" data-text="Emerald Silk Kurta Set" data-hex="#1B4D3E" data-cat="ethnic">Emerald Kurta</button>
+            </div>
+          </div>
+
+          <!-- 5 Live Styling Parameters -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div>
+              <label for="style-select" class="block font-mono-code text-[10px] uppercase tracking-wider text-stone-500 mb-1">1. Fashion Style</label>
+              <select id="style-select" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-medium text-stone-900 focus:border-stone-900 focus:outline-none">
+                <option value="Classic">Classic Tailored</option>
+                <option value="Casual">Smart Casual</option>
+                <option value="Formal">Executive Formal</option>
+                <option value="Streetwear">Modern Streetwear</option>
+                <option value="Ethnic">Traditional Indian / Ethnic</option>
+                <option value="Luxury">Quiet Luxury</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="occasion-select" class="block font-mono-code text-[10px] uppercase tracking-wider text-stone-500 mb-1">2. Occasion &amp; Dress Code</label>
+              <select id="occasion-select" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-medium text-stone-900 focus:border-stone-900 focus:outline-none">
+                <option value="Daily Smart Casual">Daily Smart Casual</option>
+                <option value="Job Interview">Job Interview</option>
+                <option value="Client Meeting">Client / Board Meeting</option>
+                <option value="Wedding & Festive">Wedding &amp; Festive</option>
+                <option value="Cocktail & Evening Party">Cocktail &amp; Evening Party</option>
+                <option value="College & Campus">College &amp; Campus</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="fit-select" class="block font-mono-code text-[10px] uppercase tracking-wider text-stone-500 mb-1">3. Fit &amp; Proportions</label>
+              <select id="fit-select" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-medium text-stone-900 focus:border-stone-900 focus:outline-none">
+                <option value="Tailored Regular Fit">Tailored Regular Fit</option>
+                <option value="Slim & Sharp Silhouette">Slim &amp; Sharp Silhouette</option>
+                <option value="Relaxed & Boxy Drape">Relaxed &amp; Boxy Drape</option>
+                <option value="Athletic Tapered Cut">Athletic Tapered Cut</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="weather-select" class="block font-mono-code text-[10px] uppercase tracking-wider text-stone-500 mb-1">4. Climate &amp; Layering</label>
+              <select id="weather-select" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-medium text-stone-900 focus:border-stone-900 focus:outline-none">
+                <option value="Pleasant / Mild">Pleasant / Mild (22Â°C)</option>
+                <option value="Warm & Humid">Warm &amp; Humid (32Â°C+)</option>
+                <option value="Cool / Evening">Cool / Evening Breeze</option>
+                <option value="Winter / Layered">Winter / Cold Layering</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="shoe-select" class="block font-mono-code text-[10px] uppercase tracking-wider text-stone-500 mb-1">5. Footwear &amp; Shoes</label>
+              <select id="shoe-select" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-medium text-stone-900 focus:border-stone-900 focus:outline-none">
+                <option value="Auto-Match by Occasion">Auto-Match by Occasion</option>
+                <option value="Minimalist Court Sneakers">Minimalist Court Sneakers</option>
+                <option value="Cap-Toe Leather Oxfords">Cap-Toe Leather Oxfords</option>
+                <option value="Suede Penny Loafers">Suede Penny Loafers</option>
+                <option value="Suede Chelsea Boots">Suede Chelsea Boots</option>
+                <option value="Handcrafted Leather Mojaris">Handcrafted Leather Mojaris</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="budget-select" class="block font-mono-code text-[10px] uppercase tracking-wider text-stone-500 mb-1">6. Budget &amp; Brand Tier</label>
+              <select id="budget-select" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-medium text-stone-900 focus:border-stone-900 focus:outline-none">
+                <option value="Balanced Mid-Range (â‚¹3,000 â€“ â‚¹10,000)">Balanced Mid-Range (â‚¹3,000 â€“ â‚¹10,000)</option>
+                <option value="Smart Value & Campus (Under â‚¹3,000)">Smart Value &amp; Campus (Under â‚¹3,000)</option>
+                <option value="Premium Contemporary (â‚¹10,000 â€“ â‚¹25,000)">Premium Contemporary (â‚¹10,000 â€“ â‚¹25,000)</option>
+                <option value="Designer & Couture (â‚¹25,000+)">Designer &amp; Couture (â‚¹25,000+)</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="btn-generate-main" type="button" class="w-full py-3 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold tracking-wide transition shadow-sm">
+            Refresh Complete Head-to-Toe Look
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Realistic Studio Mannequin & 10-Point Consultation (7 Cols) -->
+      <div class="lg:col-span-7 space-y-5">
+
+        <!-- Visual Studio Mannequin & Palette Card -->
+        <div id="visual-studio-card" class="atelier-card overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-stone-100 flex flex-wrap items-center justify-between gap-2 bg-stone-50/60">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span id="studio-occasion-badge" class="font-mono-code text-[11px] font-semibold uppercase tracking-wider text-stone-700">DAILY SMART CASUAL</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="live-sync-pill" class="font-mono-code text-[10px] px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300/60">LIVE SYNCED</span>
+              <button id="btn-download-png" type="button" class="font-mono-code text-[11px] px-3 py-1 rounded-lg bg-stone-900 text-white hover:bg-stone-800 transition">
+                Save Lookbook PNG
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12">
+            <!-- Realistic Shaded Studio Mannequin Canvas -->
+            <div class="md:col-span-6 p-5 bg-gradient-to-b from-[#EFECE6] via-[#E5DFD5] to-[#D8D0C3] flex flex-col items-center justify-between relative min-h-[380px]">
+              <div class="w-full flex items-center justify-between text-[10px] font-mono-code text-stone-600">
+                <span id="mannequin-silhouette-tag">TAILORED SILHOUETTE</span>
+                <span id="mannequin-fit-tag">REGULAR FIT</span>
+              </div>
+
+              <!-- High-Detail Shaded Mannequin SVG -->
+              <div id="mannequin-svg-container" class="w-full max-w-[230px] my-2 drop-shadow-xl"></div>
+
+              <!-- Matching Brand Pills Underneath Mannequin -->
+              <div class="w-full bg-white/85 backdrop-blur-xs rounded-xl p-2.5 border border-stone-900/10 text-center">
+                <div class="font-mono-code text-[9px] uppercase tracking-widest text-stone-400">RECOMMENDED LABELS FOR THIS LOOK</div>
+                <div id="mannequin-brand-strip" class="text-xs font-bold text-stone-900 mt-0.5">Massimo Dutti Â· COS Â· Uniqlo U</div>
+              </div>
+            </div>
+
+            <!-- Right Half: Headline, Score, Harmony & Swatches -->
+            <div class="md:col-span-6 p-5 sm:p-6 flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="plan-style-label" class="font-mono-code text-[10px] uppercase tracking-wider text-stone-500">CLASSIC TAILORING</span>
+                  <span id="plan-score-pill" class="font-mono-code text-xs font-bold px-2.5 py-0.5 rounded-full bg-stone-900 text-white">94 / 100</span>
+                </div>
+                <h2 id="outfit-headline" class="text-lg sm:text-xl font-extrabold text-stone-900 leading-snug">
+                  Daily Smart Casual: Wine Red Oxford &amp; Stone Trousers
+                </h2>
+                <p id="outfit-principle" class="text-xs text-stone-600 leading-relaxed">
+                  High-contrast pairing balances rich upper saturation with neutral stone tailoring for clean vertical proportion.
+                </p>
+              </div>
+
+              <!-- 4 Complementary Colour Swatches -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono-code text-[10px] uppercase tracking-wider text-stone-400">6. COMPLEMENTARY COLOUR PALETTE</span>
+                  <span id="harmony-type-label" class="font-mono-code text-[10px] text-stone-600">Tonal Contrast</span>
+                </div>
+                <div id="palette-grid" class="grid grid-cols-2 gap-2"></div>
+              </div>
+
+              <!-- Alternative Combinations Switcher (Point 10) -->
+              <div class="space-y-2 pt-2 border-t border-stone-100">
+                <span class="font-mono-code text-[10px] uppercase tracking-wider text-stone-400 block">10. ALTERNATIVE COMBINATIONS (TAP TO PREVIEW)</span>
+                <div id="alternatives-grid" class="grid grid-cols-3 gap-2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Complete 10-Point Designer Consultation Grid -->
+        <div class="atelier-card p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
+            <div>
+              <span class="font-mono-code text-[10px] uppercase tracking-widest text-stone-400">PROFESSIONAL DESIGNER REPORT</span>
+              <h3 class="text-base font-bold text-stone-900">Complete Head-to-Toe Specification</h3>
+            </div>
+            <button id="btn-save-wardrobe" type="button" class="px-3 py-1.5 rounded-xl border border-stone-900/15 hover:bg-stone-900 hover:text-white text-xs font-semibold transition">
+              + Save Look to Wardrobe
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200/70">
+              <div class="font-mono-code text-[10px] text-stone-400 uppercase">02 Â· UPPER WEAR</div>
+              <p id="spec-upper" class="font-semibold text-stone-900 mt-1 leading-relaxed"></p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200/70">
+              <div class="font-mono-code text-[10px] text-stone-400 uppercase">03 Â· BOTTOM WEAR</div>
+              <p id="spec-bottom" class="font-semibold text-stone-900 mt-1 leading-relaxed"></p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200/70">
+              <div class="font-mono-code text-[10px] text-stone-400 uppercase">04 Â· FOOTWEAR</div>
+              <p id="spec-footwear" class="font-semibold text-stone-900 mt-1 leading-relaxed"></p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200/70">
+              <div class="font-mono-code text-[10px] text-stone-400 uppercase">05 Â· ACCESSORIES &amp; WATCH</div>
+              <p id="spec-accessories" class="font-semibold text-stone-900 mt-1 leading-relaxed"></p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200/70 sm:col-span-2">
+              <div class="font-mono-code text-[10px] text-stone-400 uppercase">07 Â· HAIRSTYLE &amp; GROOMING</div>
+              <p id="spec-hairstyle" class="font-semibold text-stone-900 mt-1 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Point 9: Mistake Audit & Styling Improvements -->
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-code text-[10px] font-bold uppercase tracking-wider text-amber-900">09 Â· COORDINATION AUDIT &amp; IMPROVEMENTS</span>
+            </div>
+            <p id="spec-mistake" class="text-xs text-amber-950 font-medium"></p>
+            <ul id="spec-improvements" class="list-disc list-inside text-xs text-stone-700 space-y-1 pt-1"></ul>
+          </div>
+
+          <!-- Smart Affordable vs Designer Shopping Tiers -->
+          <div id="shopping-tiers-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1"></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Wardrobe & Saved Looks Drawer Modal -->
+  <div id="wardrobe-modal" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl border border-stone-200">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+        <div>
+          <span class="font-mono-code text-[10px] text-stone-400 uppercase">PERSONAL CLOSET &amp; SAVED LOOKS</span>
+          <h3 class="text-base font-bold text-stone-900">Wardrobe Pieces</h3>
+        </div>
+        <button id="btn-close-wardrobe" class="text-xs font-mono-code px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200">Close</button>
+      </div>
+      <div id="wardrobe-list" class="space-y-2 max-h-72 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Outlet Branding & Retail Kiosk Modal -->
+  <div id="outlet-modal" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-stone-200">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+        <div>
+          <span class="font-mono-code text-[10px] text-stone-400 uppercase">RETAIL STORE WHITE-LABEL</span>
+          <h3 class="text-base font-bold text-stone-900">Outlet Branding Settings</h3>
+        </div>
+        <button id="btn-close-outlet" class="text-xs font-mono-code px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200">Close</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Store / Outlet Name</label>
+          <input id="outlet-name-input" type="text" value="VASTRA AI" class="w-full px-3 py-2 rounded-xl border border-stone-300" />
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Department / Floor Tagline</label>
+          <input id="outlet-sub-input" type="text" value="Personal Fashion Designer & Retail Styling Kiosk" class="w-full px-3 py-2 rounded-xl border border-stone-300" />
+        </div>
+        <button id="btn-save-outlet" class="w-full py-2.5 rounded-xl bg-stone-900 text-white font-semibold">Apply Store Branding</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-stone-900 text-white text-xs font-medium shadow-lg"></div>
+
+  <script>
+    (function () {
+      const FASHION_SHADES = [
+        { name: "Wine Red", hex: "#6E1E2A", rgb: [110, 30, 42] },
+        { name: "Obsidian Black", hex: "#1B1A19", rgb: [27, 26, 25] },
+        { name: "Navy Blue", hex: "#1C2942", rgb: [28, 41, 66] },
+        { name: "Stone Beige", hex: "#D6C8B4", rgb: [214, 200, 180] },
+        { name: "Crisp Ivory", hex: "#F5F2EB", rgb: [245, 242, 235] },
+        { name: "Emerald Green", hex: "#1B4D3E", rgb: [27, 77, 62] },
+        { name: "Olive Drab", hex: "#4D583E", rgb: [77, 88, 62] },
+        { name: "Charcoal Grey", hex: "#3D3F43", rgb: [61, 63, 67] },
+        { name: "Sky Oxford Blue", hex: "#7FA6C9", rgb: [127, 166, 201] },
+        { name: "Camel Tan", hex: "#B5895A", rgb: [181, 137, 90] },
+        { name: "Terracotta Rust", hex: "#A84A32", rgb: [168, 74, 50] },
+        { name: "Royal Indigo", hex: "#283B63", rgb: [40, 59, 99] }
+      ];
+
+      const state = {
+        garmentText: "Wine Red Oxford Shirt",
+        detectedCategory: "shirt", // 'shirt' | 'pants' | 'ethnic' | 'formal'
+        heroShade: FASHION_SHADES[0],
+        style: "Classic",
+        occasion: "Daily Smart Casual",
+        fit: "Tailored Regular Fit",
+        weather: "Pleasant / Mild",
+        shoeChoice: "Auto-Match by Occasion",
+        budget: "Balanced Mid-Range (â‚¹3,000 â€“ â‚¹10,000)",
+        activeAltIndex: -1,
+        wardrobe: [
+          { title: "Wine Red Oxford Shirt", hex: "#6E1E2A", cat: "shirt" },
+          { title: "Stone Beige Pleated Trousers", hex: "#D6C8B4", cat: "pants" },
+          { title: "Navy Tailored Blazer", hex: "#1C2942", cat: "formal" },
+          { title: "Emerald Silk Kurta Set", hex: "#1B4D3E", cat: "ethnic" }
+        ]
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      function showToast(msg) {
+        const toast = el("toast-banner");
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.remove("hidden");
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), 2400);
+      }
+
+      function nearestFashionShade(r, g, b) {
+        let best = FASHION_SHADES[0];
+        let minDist = Infinity;
+        for (const s of FASHION_SHADES) {
+          const d = Math.hypot(r - s.rgb[0], g - s.rgb[1], b - s.rgb[2]);
+          if (d < minDist) {
+            minDist = d;
+            best = s;
+          }
+        }
+        return best;
+      }
+
+      function inferCategoryFromText(txt) {
+        const low = (txt || "").toLowerCase();
+        if (/(pant|trouser|chino|jean|denim|cargo|jogger|short|skirt)/.test(low)) return "pants";
+        if (/(kurta|saree|sherwani|bandhgala|ethnic|lehenga|dhoti)/.test(low)) return "ethnic";
+        if (/(blazer|suit|tuxedo|waistcoat|coat)/.test(low)) return "formal";
+        return "shirt";
+      }
+
+      function analyzeUploadedImage(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const dataUrl = ev.target.result;
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const ctx = canvas.getContext("2d");
+            const w = 80;
+            const h = Math.max(80, Math.round((img.height / img.width) * 80));
+            canvas.width = w;
+            canvas.height = h;
+            ctx.drawImage(img, 0, 0, w, h);
+
+            const data = ctx.getImageData(0, 0, w, h).data;
+            // Sample border as background reference
+            let bgR = 0, bgG = 0, bgB = 0, bgCount = 0;
+            for (let x = 0; x < w; x++) {
+              for (const y of [0, 1, h - 2, h - 1]) {
+                const idx = (y * w + x) * 4;
+                bgR += data[idx]; bgG += data[idx + 1]; bgB += data[idx + 2]; bgCount++;
+              }
+            }
+            bgR /= bgCount; bgG /= bgCount; bgB /= bgCount;
+
+            // Sample center foreground pixels
+            let fgR = 0, fgG = 0, fgB = 0, fgCount = 0;
+            let topWidth = 0, bottomGap = 0;
+            for (let y = Math.floor(h * 0.2); y < Math.floor(h * 0.8); y++) {
+              let rowFg = 0;
+              for (let x = Math.floor(w * 0.2); x < Math.floor(w * 0.8); x++) {
+                const idx = (y * w + x) * 4;
+                const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+                const distBg = Math.hypot(r - bgR, g - bgG, b - bgB);
+                if (distBg > 28) {
+                  fgR += r; fgG += g; fgB += b; fgCount++;
+                  rowFg++;
+                }
+              }
+              if (y < h * 0.45) topWidth += rowFg;
+              if (y > h * 0.65 && rowFg < w * 0.28) bottomGap++;
+            }
+
+            const shade = fgCount > 15
+              ? nearestFashionShade(fgR / fgCount, fgG / fgCount, fgB / fgCount)
+              : nearestFashionShade(bgR, bgG, bgB);
+
+            const fileCat = inferCategoryFromText(file.name);
+            const detectedCat = fileCat !== "shirt"
+              ? fileCat
+              : (bottomGap > h * 0.08 && img.height > img.width * 1.15 ? "pants" : "shirt");
+
+            state.heroShade = shade;
+            state.detectedCategory = detectedCat;
+            const autoLabel = `${shade.name} ${detectedCat === "pants" ? "Tailored Trousers" : detectedCat === "ethnic" ? "Silk Kurta" : "Collared Shirt"}`;
+            state.garmentText = autoLabel;
+            state.activeAltIndex = -1;
+
+            if (el("garment-input")) el("garment-input").value = autoLabel;
+            if (el("uploaded-thumb")) el("uploaded-thumb").src = dataUrl;
+            if (el("detected-category-pill")) el("detected-category-pill").textContent = detectedCat.toUpperCase();
+            if (el("detected-swatch-dot")) el("detected-swatch-dot").style.backgroundColor = shade.hex;
+            if (el("detected-garment-title")) el("detected-garment-title").textContent = autoLabel;
+            el("dropzone-placeholder")?.classList.add("hidden");
+            el("dropzone-preview")?.classList.remove("hidden");
+
+            renderConsultation();
+            showToast(`Detected ${autoLabel}`);
+          };
+          img.src = dataUrl;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function buildConsultation() {
+        const { style, occasion, fit, weather, shoeChoice, budget, heroShade, detectedCategory, garmentText } = state;
+
+        // Occasion rules that visibly transform upper, bottom, footwear, silhouette, and score
+        const occasionMap = {
+          "Daily Smart Casual": {
+            prefix: "Daily Smart Casual",
+            silhouette: detectedCategory === "ethnic" ? "ethnic" : style === "Streetwear" ? "streetwear" : "casual",
+            shoeType: weather === "Cool / Evening" || weather === "Winter / Layered" ? "loafers" : "sneakers",
+            shoeHex: weather === "Cool / Evening" || weather === "Winter / Layered" ? "#4B3527" : "#F5F2EB",
+            footwear: weather === "Cool / Evening" || weather === "Winter / Layered"
+              ? "Espresso suede penny loafers with tonal hand-stitched apron"
+              : "Minimalist crisp white calfskin court sneakers with low-profile rubber cupsole",
+            accessories: "Brushed steel minimalist dress watch (38mm), woven leather belt & polarized acetate sunglasses",
+            hairstyle: "Textured natural side-part or clean matte crop with light sea-salt volume",
+            scoreDelta: 0,
+            mistake: "Avoid overly distressed denim or bulky athletic running shoes that break the clean smart-casual line."
+          },
+          "Job Interview": {
+            prefix: "Executive Interview",
+            silhouette: "formal",
+            shoeType: "oxfords",
+            shoeHex: "#1B1A19",
+            footwear: "Polished black Goodyear-welted cap-toe Oxford shoes with matching dark dress socks",
+            accessories: "Slim leather-strap analog watch, matte black full-grain leather belt & structured folio bag",
+            hairstyle: "Neatly tapered scissor cut with combed side-part and clean beard/neckline grooming",
+            scoreDelta: 3,
+            mistake: "Avoid loud novelty socks, unbuttoned collars below the first button, or casual canvas sneakers."
+          },
+          "Client Meeting": {
+            prefix: "Boardroom & Client Pitch",
+            silhouette: "formal",
+            shoeType: "oxfords",
+            shoeHex: "#3E2723",
+            footwear: "Dark mahogany leather cap-toe Derby or Oxford dress shoes",
+            accessories: "Silver-dial chronograph watch, matching mahogany belt & subtle white linen pocket square",
+            hairstyle: "Structured executive comb-back with low-shine natural pomade",
+            scoreDelta: 2,
+            mistake: "Avoid wrinkled linen sleeves or mismatched belt and shoe leather tones."
+          },
+          "Wedding & Festive": {
+            prefix: "Wedding & Festive Celebration",
+            silhouette: "ethnic",
+            shoeType: "mojaris",
+            shoeHex: "#6B4423",
+            footwear: "Hand-embroidered tan leather mojaris with traditional curled toe & cushioned insole",
+            accessories: "Antique gold-tone heritage watch, silk pocket square & subtle metallic collar brooch",
+            hairstyle: "Voluminous blow-dried quiff or classic festive side-sweep with neatly sculpted facial hair",
+            scoreDelta: 4,
+            mistake: "Avoid synthetic shiny polyester fabrics or standard office lace-up shoes with festive ethnic wear."
+          },
+          "Cocktail & Evening Party": {
+            prefix: "Evening Cocktail Edit",
+            silhouette: style === "Streetwear" ? "streetwear" : "formal",
+            shoeType: "boots",
+            shoeHex: "#1B1A19",
+            footwear: "Black suede Chelsea boots with sleek almond toe & stacked leather heel",
+            accessories: "Black-dial dress watch, sterling silver signet ring & dark tortoiseshell eyewear",
+            hairstyle: "Effortless tousled evening waves or sharp textured fringe",
+            scoreDelta: 2,
+            mistake: "Avoid pale daytime khakis after sunset; anchor the evening silhouette with deep tonal contrast."
+          },
+          "College & Campus": {
+            prefix: "Campus & Studio Everyday",
+            silhouette: style === "Formal" ? "casual" : style === "Ethnic" ? "ethnic" : "streetwear",
+            shoeType: "sneakers",
+            shoeHex: "#F5F2EB",
+            footwear: "Retro off-white leather low-top court sneakers with cream outsole",
+            accessories: "Canvas & leather field watch, durable everyday backpack & minimal beaded bracelet",
+            hairstyle: "Relaxed low-maintenance crop or natural curls with light leave-in cream",
+            scoreDelta: 1,
+            mistake: "Avoid stiff formal suit jackets on campus; keep layers breathable and easy to move in."
+          }
+        };
+
+        const occ = occasionMap[occasion] || occasionMap["Daily Smart Casual"];
+
+        const manualShoeMap = {
+          "Minimalist Court Sneakers": {
+            shoeType: "sneakers",
+            shoeHex: "#F5F2EB",
+            footwear: "Minimalist crisp off-white calfskin court sneakers with tonal laces & flat rubber cupsole"
+          },
+          "Cap-Toe Leather Oxfords": {
+            shoeType: "oxfords",
+            shoeHex: "#1B1A19",
+            footwear: "Polished obsidian black Goodyear-welted cap-toe leather Oxfords with stacked heel"
+          },
+          "Suede Penny Loafers": {
+            shoeType: "loafers",
+            shoeHex: "#4B3527",
+            footwear: "Espresso brown Italian suede penny loafers with moc-toe stitching & leather sole"
+          },
+          "Suede Chelsea Boots": {
+            shoeType: "boots",
+            shoeHex: "#2C2623",
+            footwear: "Charcoal-espresso suede Chelsea boots with elastic side gore & sleek ankle shaft"
+          },
+          "Handcrafted Leather Mojaris": {
+            shoeType: "mojaris",
+            shoeHex: "#7A4B2A",
+            footwear: "Handcrafted saddle-tan leather mojaris with subtle gold zari embroidery"
+          }
+        };
+
+        const resolvedShoe = manualShoeMap[shoeChoice] || {
+          shoeType: occ.shoeType,
+          shoeHex: occ.shoeHex,
+          footwear: occ.footwear
+        };
+
+        // Determine Upper & Lower colours based on detectedCategory
+        const isPantsHero = detectedCategory === "pants";
+        const upperColor = isPantsHero
+          ? (occasion === "Job Interview" ? { name: "Crisp Ivory", hex: "#F5F2EB" } : { name: "Navy Blue", hex: "#1C2942" })
+          : heroShade;
+
+        const lowerColor = isPantsHero
+          ? heroShade
+          : (occasion === "Cocktail & Evening Party"
+              ? { name: "Obsidian Black", hex: "#1B1A19" }
+              : occasion === "Job Interview" || occasion === "Client Meeting"
+              ? { name: "Charcoal Grey", hex: "#3D3F43" }
+              : { name: "Stone Beige", hex: "#D6C8B4" });
+
+        // Layering adjustment from climate
+        const layerNote = weather === "Warm & Humid"
+          ? "breathable open-weave cotton-linen without heavy outer layers"
+          : weather === "Cool / Evening"
+          ? "layered with an unstructured overshirt or lightweight merino cardigan"
+          : weather === "Winter / Layered"
+          ? "layered beneath a tailored wool overcoat or structured blazer"
+          : "with rolled cuffs for effortless mid-day versatility";
+
+        // Budget tier adjustment
+        const isLuxury = budget.includes("Designer") || style === "Luxury";
+        const isPremium = budget.includes("Premium");
+        const brands = style === "Ethnic" || occasion === "Wedding & Festive"
+          ? (isLuxury ? "Sabyasachi Â· Raghavendra Rathore Â· Anita Dongre" : "Fabindia Â· Manyavar Â· Jaypore")
+          : isLuxury
+          ? "Loro Piana Â· Brunello Cucinelli Â· Tom Ford"
+          : isPremium
+          ? "Massimo Dutti Â· COS Â· Reiss"
+          : "Uniqlo U Â· Zara Â· Marks & Spencer";
+
+        const silhouette = occ.silhouette;
+        const upperWear = silhouette === "ethnic"
+          ? `${upperColor.name} handloom silk-cotton kurta (${fit.toLowerCase()}), ${layerNote}`
+          : silhouette === "formal"
+          ? `${upperColor.name} structured notch-lapel blazer over a crisp ivory poplin shirt (${fit.toLowerCase()})`
+          : silhouette === "streetwear"
+          ? `${upperColor.name} heavyweight boxy overshirt layered over a 240gsm combed cotton tee (${fit.toLowerCase()})`
+          : `${upperColor.name} tailored button-down oxford shirt (${fit.toLowerCase()}), ${layerNote}`;
+
+        const bottomWear = silhouette === "ethnic"
+          ? `${lowerColor.name} tailored straight churidar or tapered silk-blend trouser with clean ankle break`
+          : silhouette === "streetwear"
+          ? `${lowerColor.name} relaxed straight-leg pleated chinos or utility cargo trousers`
+          : `${lowerColor.name} single-pleat tailored wool-cotton trousers with a clean no-break hem`;
+
+        const alternatives = [
+          {
+            tag: "ALT 01 Â· MONOCHROME",
+            upperHex: upperColor.hex,
+            lowerHex: "#1B1A19",
+            shoeHex: "#1B1A19",
+            shoeType: "boots",
+            silhouette
+          },
+          {
+            tag: "ALT 02 Â· EARTH TONAL",
+            upperHex: "#B5895A",
+            lowerHex: "#F5F2EB",
+            shoeHex: "#4B3527",
+            shoeType: "loafers",
+            silhouette
+          },
+          {
+            tag: "ALT 03 Â· CRISP IVORY",
+            upperHex: "#F5F2EB",
+            lowerHex: "#1C2942",
+            shoeHex: "#F5F2EB",
+            shoeType: "sneakers",
+            silhouette
+          }
+        ];
+
+        const activeVisual = state.activeAltIndex >= 0 && alternatives[state.activeAltIndex]
+          ? alternatives[state.activeAltIndex]
+          : {
+              upperHex: upperColor.hex,
+              lowerHex: lowerColor.hex,
+              shoeHex: resolvedShoe.shoeHex,
+              shoeType: resolvedShoe.shoeType,
+              silhouette
+            };
+
+        return {
+          headline: `${occ.prefix}: ${garmentText || `${upperColor.name} & ${lowerColor.name} Ensemble`}`,
+          styleLabel: `${style.toUpperCase()} Â· ${fit.toUpperCase()}`,
+          score: Math.min(99, 92 + occ.scoreDelta),
+          principle: `Pairing ${upperColor.name} on top with ${lowerColor.name} below and anchoring with ${resolvedShoe.shoeType} creates balanced proportion tailored for ${occasion.toLowerCase()} in ${weather.toLowerCase()} conditions.`,
+          upperWear,
+          bottomWear,
+          footwear: resolvedShoe.footwear,
+          accessories: occ.accessories,
+          hairstyle: occ.hairstyle,
+          mistake: occ.mistake,
+          improvements: [
+            `Keep trouser hem tailored to a clean single break right above your ${resolvedShoe.shoeType}.`,
+            `Match leather belt and watch strap finish directly to your footwear tone.`,
+            `Adjust fabric weight for ${weather.toLowerCase()} comfort without sacrificing shoulder structure.`
+          ],
+          palette: [
+            { name: upperColor.name, hex: upperColor.hex, role: "Upper Anchor" },
+            { name: lowerColor.name, hex: lowerColor.hex, role: "Trouser Base" },
+            { name: "Crisp Ivory", hex: "#F5F2EB", role: "Collar / Tee Light" },
+            { name: `Shoes (${resolvedShoe.shoeType})`, hex: activeVisual.shoeHex, role: "Footwear & Belt" }
+          ],
+          visual: activeVisual,
+          alternatives,
+          brands,
+          shopping: [
+            {
+              tier: "Smart Value & High-Street",
+              brands: style === "Ethnic" ? "Fabindia Â· Manyavar Â· Ajio Indie Â· Metro Shoes" : "Uniqlo U Â· Zara Â· M&S Â· Clarks",
+              note: "Accessible everyday essentials with clean tailoring, breathable weaves, and durable leather/court shoes."
+            },
+            {
+              tier: "Designer & Couture Tier",
+              brands: style === "Ethnic" ? "Sabyasachi Â· Raghavendra Rathore Â· Raw Mango" : "Massimo Dutti Â· COS Â· Tod's Â· Common Projects",
+              note: "Elevated Italian wool-linens, hand-finished seams, and calfskin/suede footwear."
+            }
+          ]
+        };
+      }
+
+      function renderFootwearSVG(shoeHex, shoeType) {
+        if (shoeType === "sneakers") {
+          return `
+            <!-- Left & Right Minimalist Court Sneakers -->
+            <path d="M82 396 L120 396 L123 414 Q100 417 78 413 Z" fill="${shoeHex}" stroke="#000000" stroke-opacity="0.18" stroke-width="0.8"/>
+            <path d="M140 396 L178 396 L182 413 Q160 417 137 414 Z" fill="${shoeHex}" stroke="#000000" stroke-opacity="0.18" stroke-width="0.8"/>
+            <!-- White Cupsole & Laces -->
+            <rect x="78" y="412" width="45" height="6" rx="2.5" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.15" stroke-width="0.7"/>
+            <rect x="137" y="412" width="45" height="6" rx="2.5" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.15" stroke-width="0.7"/>
+            <line x1="94" y1="400" x2="106" y2="400" stroke="#9CA3AF" stroke-width="1.3" stroke-linecap="round"/>
+            <line x1="93" y1="404" x2="107" y2="404" stroke="#9CA3AF" stroke-width="1.3" stroke-linecap="round"/>
+            <line x1="154" y1="400" x2="166" y2="400" stroke="#9CA3AF" stroke-width="1.3" stroke-linecap="round"/>
+            <line x1="153" y1="404" x2="167" y2="404" stroke="#9CA3AF" stroke-width="1.3" stroke-linecap="round"/>
+          `;
+        }
+        if (shoeType === "loafers") {
+          return `
+            <!-- Left & Right Suede Penny Loafers -->
+            <path d="M83 397 L119 397 L122 415 Q100 419 79 415 Z" fill="${shoeHex}"/>
+            <path d="M141 397 L177 397 L181 415 Q160 419 138 415 Z" fill="${shoeHex}"/>
+            <!-- Penny Strap & Stacked Sole -->
+            <rect x="91" y="401" width="20" height="4" rx="1.5" fill="#000000" fill-opacity="0.28"/>
+            <rect x="149" y="401" width="20" height="4" rx="1.5" fill="#000000" fill-opacity="0.28"/>
+            <rect x="79" y="414" width="43" height="4" rx="1.5" fill="#2A1E17"/>
+            <rect x="138" y="414" width="43" height="4" rx="1.5" fill="#2A1E17"/>
+          `;
+        }
+        if (shoeType === "boots") {
+          return `
+            <!-- Left & Right Chelsea Boots with Ankle Shaft & Heel -->
+            <path d="M85 388 L118 388 L122 414 Q100 418 78 414 Z" fill="${shoeHex}"/>
+            <path d="M142 388 L175 388 L182 414 Q160 418 138 414 Z" fill="${shoeHex}"/>
+            <!-- Elastic Gore Panel & Stacked Heel -->
+            <rect x="97" y="390" width="8" height="11" rx="2" fill="#000000" fill-opacity="0.32"/>
+            <rect x="155" y="390" width="8" height="11" rx="2" fill="#000000" fill-opacity="0.32"/>
+            <rect x="78" y="414" width="44" height="5" rx="1.5" fill="#141413"/>
+            <rect x="138" y="414" width="44" height="5" rx="1.5" fill="#141413"/>
+          `;
+        }
+        if (shoeType === "mojaris") {
+          return `
+            <!-- Left & Right Handcrafted Leather Mojaris with Tapered Toe & Gold Trim -->
+            <path d="M84 398 L119 398 L123 415 Q98 421 75 412 Q80 407 84 398 Z" fill="${shoeHex}"/>
+            <path d="M141 398 L176 398 Q180 407 185 412 Q162 421 137 415 Z" fill="${shoeHex}"/>
+            <path d="M86 405 Q100 410 116 405" fill="none" stroke="#D4AF37" stroke-width="1.4"/>
+            <path d="M144 405 Q160 410 174 405" fill="none" stroke="#D4AF37" stroke-width="1.4"/>
+          `;
+        }
+        // Default: Cap-Toe Leather Oxfords
+        return `
+          <path d="M83 396 L119 396 L122 414 Q100 419 78 414 Z" fill="${shoeHex}"/>
+          <path d="M141 396 L177 396 L182 414 Q160 419 138 414 Z" fill="${shoeHex}"/>
+          <!-- Cap-Toe Seam & Shine Highlight -->
+          <line x1="81" y1="408" x2="120" y2="408" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1"/>
+          <line x1="140" y1="408" x2="179" y2="408" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1"/>
+          <rect x="78" y="414" width="44" height="4.5" rx="1.5" fill="#111111"/>
+          <rect x="138" y="414" width="44" height="4.5" rx="1.5" fill="#111111"/>
+        `;
+      }
+
+      function renderMannequinSVG(visual) {
+        const { upperHex, lowerHex, shoeHex, shoeType = "sneakers", silhouette } = visual;
+        const isRelaxed = state.fit.includes("Relaxed") || silhouette === "streetwear";
+        const isSlim = state.fit.includes("Slim");
+        const shoulderPad = isRelaxed ? 12 : isSlim ? -4 : 4;
+        const legWidth = isRelaxed ? 36 : isSlim ? 26 : 31;
+        const hasOuterCoat = state.weather === "Winter / Layered" || silhouette === "formal";
+
+        return `
+          <svg viewBox="0 0 260 440" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="fabricShade" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#000000" stop-opacity="0.18"/>
+                <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.10"/>
+                <stop offset="75%" stop-color="#000000" stop-opacity="0.06"/>
+                <stop offset="100%" stop-color="#000000" stop-opacity="0.24"/>
+              </linearGradient>
+              <linearGradient id="skinTone" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E2B493"/>
+                <stop offset="100%" stop-color="#C99674"/>
+              </linearGradient>
+              <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#141413" stop-opacity="0.32"/>
+                <stop offset="100%" stop-color="#141413" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Studio Floor Shadow -->
+            <ellipse cx="130" cy="422" rx="76" ry="12" fill="url(#floorShadow)"/>
+
+            <!-- Hands -->
+            <ellipse cx="${64 - shoulderPad}" cy="238" rx="8" ry="12" fill="url(#skinTone)"/>
+            <ellipse cx="${196 + shoulderPad}" cy="238" rx="8" ry="12" fill="url(#skinTone)"/>
+
+            <!-- Lower Wear (Trousers / Kurta Bottom) -->
+            <path d="M92 212 L${92 - (legWidth - 30)} 398 L${92 + legWidth} 398 L130 258 L${168 - legWidth} 398 L${168 + (legWidth - 30)} 398 L168 212 Z" fill="${lowerHex}"/>
+            <path d="M92 212 L${92 - (legWidth - 30)} 398 L${92 + legWidth} 398 L130 258 L${168 - legWidth} 398 L${168 + (legWidth - 30)} 398 L168 212 Z" fill="url(#fabricShade)"/>
+            <!-- Center Pleat Creases -->
+            <line x1="106" y1="226" x2="104" y2="392" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5"/>
+            <line x1="154" y1="226" x2="156" y2="392" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5"/>
+
+            <!-- Detailed Footwear -->
+            ${renderFootwearSVG(shoeHex, shoeType)}
+
+            <!-- Upper Wear (Shirt / Blazer / Kurta) -->
+            <path d="M84 86 Q130 76 176 86 L${204 + shoulderPad} 228 L${184 + shoulderPad} 232 L172 134 L172 ${silhouette === "ethnic" ? 275 : 216} L88 ${silhouette === "ethnic" ? 275 : 216} L88 134 L${76 - shoulderPad} 232 L${56 - shoulderPad} 228 Z" fill="${upperHex}"/>
+            <path d="M84 86 Q130 76 176 86 L${204 + shoulderPad} 228 L${184 + shoulderPad} 232 L172 134 L172 ${silhouette === "ethnic" ? 275 : 216} L88 ${silhouette === "ethnic" ? 275 : 216} L88 134 L${76 - shoulderPad} 232 L${56 - shoulderPad} 228 Z" fill="url(#fabricShade)"/>
+
+            <!-- Sculpted Mannequin Head & Seamless Tapered Neck -->
+            <path d="M119 54 L141 54 L145 84 Q130 96 115 84 Z" fill="url(#skinTone)"/>
+            <path d="M115 83 Q130 95 145 83 L143 87 Q130 99 117 87 Z" fill="#000000" fill-opacity="0.16"/>
+            <ellipse cx="130" cy="36" rx="19" ry="24" fill="url(#skinTone)"/>
+            <path d="M111 30 Q130 10 149 30 Q147 14 130 12 Q113 14 111 30 Z" fill="#23201E"/>
+
+            <!-- Inner Shirt Placket & Tailored Collar Wings -->
+            ${hasOuterCoat ? `
+              <polygon points="115,83 145,83 136,158 124,158" fill="#F5F2EB"/>
+              <polygon points="115,83 130,96 121,103 111,88" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.12" stroke-width="0.8"/>
+              <polygon points="145,83 130,96 139,103 149,88" fill="#FFFFFF" stroke="#000000" stroke-opacity="0.12" stroke-width="0.8"/>
+              <path d="M111 83 L126 156 L104 132 Z" fill="#000000" fill-opacity="0.22"/>
+              <path d="M149 83 L134 156 L156 132 Z" fill="#000000" fill-opacity="0.22"/>
+            ` : `
+              <polygon points="115,83 130,96 120,104 110,89" fill="${upperHex}" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.9"/>
+              <polygon points="145,83 130,96 140,104 150,89" fill="${upperHex}" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.9"/>
+              <line x1="130" y1="96" x2="130" y2="${silhouette === "ethnic" ? 200 : 214}" stroke="#000000" stroke-opacity="0.25" stroke-width="1.5"/>
+              <circle cx="130" cy="116" r="2" fill="#F5F2EB"/>
+              <circle cx="130" cy="144" r="2" fill="#F5F2EB"/>
+              <circle cx="130" cy="172" r="2" fill="#F5F2EB"/>
+            `}
+
+            <!-- Belt & Hardware -->
+            ${silhouette !== "ethnic" ? `
+              <rect x="89" y="210" width="82" height="7" rx="2" fill="#1F1D1B"/>
+              <rect x="125" y="209" width="10" height="9" rx="1.5" fill="#D4AF37"/>
+            ` : ``}
+          </svg>
+        `;
+      }
+
+      function renderConsultation() {
+        const plan = buildConsultation();
+
+        // Update top metrics & studio badges
+        if (el("metric-score")) el("metric-score").textContent = `${plan.score}/100`;
+        if (el("studio-occasion-badge")) el("studio-occasion-badge").textContent = state.occasion.toUpperCase();
+        if (el("mannequin-silhouette-tag")) el("mannequin-silhouette-tag").textContent = `${plan.visual.silhouette.toUpperCase()} SILHOUETTE`;
+        if (el("mannequin-fit-tag")) el("mannequin-fit-tag").textContent = state.fit.toUpperCase();
+        if (el("mannequin-brand-strip")) el("mannequin-brand-strip").textContent = plan.brands;
+
+        // Render Shaded Mannequin SVG
+        const svgContainer = el("mannequin-svg-container");
+        if (svgContainer) {
+          svgContainer.innerHTML = renderMannequinSVG(plan.visual);
+          svgContainer.classList.remove("animate-update");
+          void svgContainer.offsetWidth;
+          svgContainer.classList.add("animate-update");
+        }
+
+        // Headline & Principle
+        if (el("plan-style-label")) el("plan-style-label").textContent = plan.styleLabel;
+        if (el("plan-score-pill")) el("plan-score-pill").textContent = `${plan.score} / 100`;
+        if (el("outfit-headline")) el("outfit-headline").textContent = plan.headline;
+        if (el("outfit-principle")) el("outfit-principle").textContent = plan.principle;
+
+        // Palette Grid
+        const paletteGrid = el("palette-grid");
+        if (paletteGrid) {
+          paletteGrid.innerHTML = plan.palette.map((c) => `
+            <div class="flex items-center gap-2.5 p-2 rounded-xl border border-stone-200/80 bg-stone-50/70">
+              <span class="w-7 h-7 rounded-lg border border-stone-300 shrink-0 shadow-xs" style="background:${c.hex}"></span>
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold text-stone-900 truncate">${c.name}</div>
+                <div class="font-mono-code text-[9px] text-stone-500 truncate">${c.role}</div>
+              </div>
+            </div>
+          `).join("");
+        }
+
+        // Alternatives Grid
+        const altGrid = el("alternatives-grid");
+        if (altGrid) {
+          altGrid.innerHTML = plan.alternatives.map((alt, idx) => `
+            <button type="button" data-alt-idx="${idx}" class="alt-btn p-2 rounded-xl border ${state.activeAltIndex === idx ? "border-stone-900 bg-stone-100" : "border-stone-200 bg-white hover:border-stone-400"} text-left transition">
+              <div class="flex items-center gap-1 mb-1">
+                <span class="w-3.5 h-3.5 rounded-full border border-stone-300" style="background:${alt.upperHex}"></span>
+                <span class="w-3.5 h-3.5 rounded-full border border-stone-300" style="background:${alt.lowerHex}"></span>
+                <span class="w-3.5 h-3.5 rounded-full border border-stone-300" style="background:${alt.shoeHex}"></span>
+              </div>
+              <div class="font-mono-code text-[9px] font-semibold text-stone-800 truncate">${alt.tag}</div>
+            </button>
+          `).join("");
+
+          altGrid.querySelectorAll(".alt-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const i = Number(btn.dataset.altIdx);
+              state.activeAltIndex = state.activeAltIndex === i ? -1 : i;
+              renderConsultation();
+            });
+          });
+        }
+
+        // 10-Point Specs
+        if (el("spec-upper")) el("spec-upper").textContent = plan.upperWear;
+        if (el("spec-bottom")) el("spec-bottom").textContent = plan.bottomWear;
+        if (el("spec-footwear")) el("spec-footwear").textContent = plan.footwear;
+        if (el("spec-accessories")) el("spec-accessories").textContent = plan.accessories;
+        if (el("spec-hairstyle")) el("spec-hairstyle").textContent = plan.hairstyle;
+        if (el("spec-mistake")) el("spec-mistake").textContent = plan.mistake;
+
+        if (el("spec-improvements")) {
+          el("spec-improvements").innerHTML = plan.improvements.map((item) => `<li>${item}</li>`).join("");
+        }
+
+        if (el("shopping-tiers-grid")) {
+          el("shopping-tiers-grid").innerHTML = plan.shopping.map((tier) => `
+            <div class="p-3.5 rounded-xl border border-stone-200 bg-stone-50/70">
+              <div class="font-mono-code text-[10px] uppercase tracking-wider text-stone-400">${tier.tier}</div>
+              <div class="text-xs font-bold text-stone-900 mt-1">${tier.brands}</div>
+              <p class="text-[11px] text-stone-600 mt-1 leading-relaxed">${tier.note}</p>
+            </div>
+          `).join("");
+        }
+
+        // Highlight active spectrum card
+        document.querySelectorAll(".spectrum-card").forEach((card) => {
+          card.classList.toggle("active", card.dataset.style === state.style);
+        });
+      }
+
+      function renderWardrobeList() {
+        const list = el("wardrobe-list");
+        if (!list) return;
+        if (el("wardrobe-count-badge")) el("wardrobe-count-badge").textContent = state.wardrobe.length;
+        list.innerHTML = state.wardrobe.map((item, idx) => `
+          <div class="flex items-center justify-between p-3 rounded-xl border border-stone-200 bg-stone-50">
+            <div class="flex items-center gap-2.5">
+              <span class="w-5 h-5 rounded-full border border-stone-300" style="background:${item.hex}"></span>
+              <div>
+                <div class="text-xs font-bold text-stone-900">${item.title}</div>
+                <div class="font-mono-code text-[10px] text-stone-400 uppercase">${item.cat}</div>
+              </div>
+            </div>
+            <button type="button" data-use-wardrobe="${idx}" class="px-2.5 py-1 rounded-lg bg-stone-900 text-white font-mono-code text-[10px]">Style This</button>
+          </div>
+        `).join("");
+
+        list.querySelectorAll("[data-use-wardrobe]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const item = state.wardrobe[Number(btn.dataset.useWardrobe)];
+            if (!item) return;
+            state.garmentText = item.title;
+            state.detectedCategory = item.cat;
+            state.heroShade = FASHION_SHADES.find((s) => s.hex === item.hex) || state.heroShade;
+            state.activeAltIndex = -1;
+            if (el("garment-input")) el("garment-input").value = item.title;
+            el("wardrobe-modal")?.classList.add("hidden");
+            renderConsultation();
+            showToast(`Loaded "${item.title}"`);
+          });
+        });
+      }
+
+      // Wire Spectrum Cards
+      document.querySelectorAll(".spectrum-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          state.style = card.dataset.style;
+          state.activeAltIndex = -1;
+          if (el("style-select")) el("style-select").value = state.style;
+          renderConsultation();
+          el("designer-workspace")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          showToast(`Style set to ${state.style}`);
+        });
+      });
+
+      // Wire Live Parameters (Immediate Update on Change)
+      [
+        ["style-select", "style"],
+        ["occasion-select", "occasion"],
+        ["fit-select", "fit"],
+        ["weather-select", "weather"],
+        ["shoe-select", "shoeChoice"],
+        ["budget-select", "budget"]
+      ].forEach(([id, key]) => {
+        const selectEl = el(id);
+        if (!selectEl) return;
+        selectEl.addEventListener("change", () => {
+          state[key] = selectEl.value;
+          state.activeAltIndex = -1;
+          renderConsultation();
+          showToast(`Updated ${key}: ${selectEl.value}`);
+        });
+      });
+
+      // Wire Garment Input & Quick Presets
+      el("garment-input")?.addEventListener("input", (e) => {
+        state.garmentText = e.target.value;
+        state.detectedCategory = inferCategoryFromText(e.target.value);
+        state.activeAltIndex = -1;
+        renderConsultation();
+      });
+
+      document.querySelectorAll(".preset-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          state.garmentText = chip.dataset.text;
+          state.detectedCategory = chip.dataset.cat;
+          state.heroShade = FASHION_SHADES.find((s) => s.hex === chip.dataset.hex) || state.heroShade;
+          state.activeAltIndex = -1;
+          if (el("garment-input")) el("garment-input").value = chip.dataset.text;
+          renderConsultation();
+          showToast(`Styling ${chip.dataset.text}`);
+        });
+      });
+
+      // Wire Image Upload, Drag & Drop, and Paste
+      const dropzone = el("image-dropzone");
+      const fileInput = el("garment-file-input");
+      dropzone?.addEventListener("click", () => fileInput?.click());
+      el("btn-hero-upload")?.addEventListener("click", () => {
+        el("designer-workspace")?.scrollIntoView({ behavior: "smooth" });
+        setTimeout(() => fileInput?.click(), 250);
+      });
+      fileInput?.addEventListener("change", (e) => analyzeUploadedImage(e.target.files?.[0]));
+      dropzone?.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("border-stone-900"); });
+      dropzone?.addEventListener("dragleave", () => dropzone.classList.remove("border-stone-900"));
+      dropzone?.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("border-stone-900");
+        analyzeUploadedImage(e.dataTransfer?.files?.[0]);
+      });
+      window.addEventListener("paste", (e) => {
+        const items = e.clipboardData?.items || [];
+        for (const it of items) {
+          if (it.type.startsWith("image/")) {
+            analyzeUploadedImage(it.getAsFile());
+            break;
+          }
+        }
+      });
+
+      el("btn-clear-photo")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        el("dropzone-preview")?.classList.add("hidden");
+        el("dropzone-placeholder")?.classList.remove("hidden");
+        if (fileInput) fileInput.value = "";
+        showToast("Photo cleared");
+      });
+
+      // Generate & Reset Buttons
+      el("btn-hero-generate")?.addEventListener("click", () => {
+        renderConsultation();
+        el("visual-studio-card")?.scrollIntoView({ behavior: "smooth" });
+      });
+      el("btn-generate-main")?.addEventListener("click", () => {
+        renderConsultation();
+        showToast("Head-to-toe outfit refreshed");
+      });
+      el("btn-reset-studio")?.addEventListener("click", () => {
+        state.garmentText = "Wine Red Oxford Shirt";
+        state.detectedCategory = "shirt";
+        state.heroShade = FASHION_SHADES[0];
+        state.style = "Classic";
+        state.occasion = "Daily Smart Casual";
+        state.fit = "Tailored Regular Fit";
+        state.weather = "Pleasant / Mild";
+        state.shoeChoice = "Auto-Match by Occasion";
+        state.budget = "Balanced Mid-Range (â‚¹3,000 â€“ â‚¹10,000)";
+        state.activeAltIndex = -1;
+        if (el("garment-input")) el("garment-input").value = "";
+        if (el("style-select")) el("style-select").value = state.style;
+        if (el("occasion-select")) el("occasion-select").value = state.occasion;
+        if (el("fit-select")) el("fit-select").value = state.fit;
+        if (el("weather-select")) el("weather-select").value = state.weather;
+        if (el("shoe-select")) el("shoe-select").value = state.shoeChoice;
+        if (el("budget-select")) el("budget-select").value = state.budget;
+        renderConsultation();
+        showToast("Studio reset to defaults");
+      });
+
+      // Wardrobe Modal & Save
+      el("btn-open-wardrobe")?.addEventListener("click", () => {
+        renderWardrobeList();
+        el("wardrobe-modal")?.classList.remove("hidden");
+      });
+      el("btn-close-wardrobe")?.addEventListener("click", () => el("wardrobe-modal")?.classList.add("hidden"));
+      el("btn-save-wardrobe")?.addEventListener("click", () => {
+        state.wardrobe.unshift({
+          title: state.garmentText || `${state.heroShade.name} Look`,
+          hex: state.heroShade.hex,
+          cat: state.detectedCategory
+        });
+        renderWardrobeList();
+        showToast("Saved look to My Wardrobe");
+      });
+
+      // Outlet Branding Modal
+      el("btn-open-outlet")?.addEventListener("click", () => el("outlet-modal")?.classList.remove("hidden"));
+      el("btn-close-outlet")?.addEventListener("click", () => el("outlet-modal")?.classList.add("hidden"));
+      el("btn-save-outlet")?.addEventListener("click", () => {
+        const name = el("outlet-name-input")?.value.trim() || "VASTRA AI";
+        const sub = el("outlet-sub-input")?.value.trim() || "Personal Fashion Designer & Retail Styling Kiosk";
+        if (el("brand-title-display")) el("brand-title-display").textContent = name;
+        if (el("brand-subtitle-display")) el("brand-subtitle-display").textContent = sub;
+        el("outlet-modal")?.classList.add("hidden");
+        showToast(`Store branding updated to ${name}`);
+      });
+
+      // Export Lookbook PNG
+      el("btn-download-png")?.addEventListener("click", () => {
+        const plan = buildConsultation();
+        const canvas = document.createElement("canvas");
+        canvas.width = 900;
+        canvas.height = 1120;
+        const ctx = canvas.getContext("2d");
+
+        ctx.fillStyle = "#FAF9F6";
+        ctx.fillRect(0, 0, 900, 1120);
+
+        ctx.fillStyle = "#141413";
+        ctx.font = "bold 28px Inter, sans-serif";
+        ctx.fillText(el("brand-title-display")?.textContent || "VASTRA AI", 54, 72);
+
+        ctx.font = "16px JetBrains Mono, monospace";
+        ctx.fillStyle = "#57534E";
+        ctx.fillText(`${state.occasion.toUpperCase()} Â· ${plan.score}/100 MATCH`, 54, 102);
+
+        ctx.fillStyle = "#141413";
+        ctx.font = "bold 32px Inter, sans-serif";
+        ctx.fillText(plan.headline.slice(0, 44), 54, 158);
+
+        // Draw Palette Cards
+        plan.palette.forEach((p, idx) => {
+          const y = 210 + idx * 145;
+          ctx.fillStyle = p.hex;
+          ctx.beginPath();
+          ctx.roundRect(54, y, 792, 120, 18);
+          ctx.fill();
+
+          const isLight = p.hex === "#F5F2EB" || p.hex === "#D6C8B4";
+          ctx.fillStyle = isLight ? "#141413" : "#FFFFFF";
+          ctx.font = "bold 24px Inter, sans-serif";
+          ctx.fillText(p.name.toUpperCase(), 84, y + 54);
+          ctx.font = "15px JetBrains Mono, monospace";
+          ctx.fillText(`${p.role} Â· ${p.hex}`, 84, y + 84);
+        });
+
+        ctx.fillStyle = "#141413";
+        ctx.font = "bold 18px Inter, sans-serif";
+        ctx.fillText(`Recommended Labels: ${plan.brands}`, 54, 845);
+        ctx.font = "15px Inter, sans-serif";
+        ctx.fillStyle = "#44403C";
+        ctx.fillText(`Upper: ${plan.upperWear.slice(0, 82)}`, 54, 890);
+        ctx.fillText(`Bottom: ${plan.bottomWear.slice(0, 82)}`, 54, 922);
+        ctx.fillText(`Footwear: ${plan.footwear.slice(0, 82)}`, 54, 954);
+
+        const link = document.createElement("a");
+        link.download = `atelier-lookbook-${Date.now()}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        showToast("Lookbook PNG downloaded");
+      });
+
+      // Initial Render
+      renderWardrobeList();
+      renderConsultation();
+    })();
+  </script>
+</body>
+</html>
