@@ -24,6 +24,13 @@
     .font-serif-editorial {
       font-family: 'Playfair Display', serif;
     }
+    body[data-font="serif"], body[data-font="serif"] .font-serif-editorial {
+      font-family: Georgia, serif;
+    }
+    body[data-font="accessible"], body[data-font="accessible"] .font-serif-editorial {
+      font-family: Arial, sans-serif;
+      letter-spacing: 0.01em;
+    }
     .atelier-card {
       background: #FFFFFF;
       border: 1px solid rgba(20, 20, 19, 0.09);
@@ -53,7 +60,7 @@
 
   <!-- Top Architectural Navigation Bar -->
   <header class="sticky top-0 z-40 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-stone-900/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-16 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-xl bg-stone-900 text-white flex items-center justify-center shadow-sm">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -70,7 +77,13 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <label for="font-choice" class="sr-only">Choose a font</label>
+        <select id="font-choice" class="px-2 py-2 rounded-xl border border-stone-900/15 bg-white text-xs text-stone-800" aria-label="Choose a font">
+          <option value="default">Default font</option>
+          <option value="serif">Serif</option>
+          <option value="accessible">Sans serif</option>
+        </select>
         <button id="btn-open-wardrobe" class="px-3 py-2 rounded-xl border border-stone-900/15 bg-white hover:bg-stone-100 text-xs font-medium text-stone-800 flex items-center gap-1.5 transition">
           <span>My Wardrobe</span>
           <span id="wardrobe-count-badge" class="font-mono-code text-[10px] px-1.5 py-0.5 rounded-md bg-stone-100 text-stone-700">4</span>
@@ -1373,6 +1386,18 @@
       // Initial Render
       renderWardrobeList();
       renderConsultation();
+    })();
+  </script>
+  <script>
+    (() => {
+      const choice = document.getElementById('font-choice');
+      try { choice.value = localStorage.getItem('vastra-font') || 'default'; } catch (_) {}
+      if (!['default', 'serif', 'accessible'].includes(choice.value)) choice.value = 'default';
+      document.body.dataset.font = choice.value;
+      choice.addEventListener('change', () => {
+        document.body.dataset.font = choice.value;
+        try { localStorage.setItem('vastra-font', choice.value); } catch (_) {}
+      });
     })();
   </script>
 </body>
